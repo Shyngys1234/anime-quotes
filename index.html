@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Что выбрать? — рандомайзер</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="font-sans antialiased">
+<div class="wrap">
+  <header>
+    <h1>Что выбрать?<small>Случайный фильм, аниме или игра на вечер</small></h1>
+    <button class="icon-btn" id="theme" aria-label="Сменить тему">🌙</button>
+  </header>
+
+  <div class="chips" id="cats" role="group" aria-label="Категория"></div>
+
+  <div class="filters">
+    <select id="genre" aria-label="Жанр"></select>
+    <label class="check"><input type="checkbox" id="norepeat" checked> Не повторять выпавшее</label>
+  </div>
+
+  <section class="card" id="card" aria-live="polite">
+    <div class="poster" id="poster">🎲</div>
+    <div class="info">
+      <div class="tags" id="tags"></div>
+      <div class="title" id="title">Нажми кнопку ниже</div>
+      <p class="desc" id="desc">Выбери категорию и жанр или оставь «Всё подряд» — я подберу случайный вариант.</p>
+      <div class="actions" id="actions" hidden>
+        <button class="btn" id="save">⭐ В мой список</button>
+        <button class="btn" id="skip">🙅 Уже знаю</button>
+        <button class="btn" id="copy">📋 Копировать</button>
+      </div>
+    </div>
+  </section>
+
+  <button class="roll" id="roll">🎲 Выбрать случайно</button>
+
+
+  <section class="mb-8 mt-6">
+    <form id="char-search-form" class="grid grid-cols-[1fr_auto_auto] gap-2 mb-4">
+      <input
+        type="text"
+        id="char-input"
+        placeholder="Имя персонажа на английском (например: Naruto, Lelouch, Levi)..."
+        class="rounded-2xl border border-white/10 bg-[#151821] px-4 py-3 text-sm text-[#f2f4f8] placeholder-[#8b93a7] focus:border-[#ff4d6d] focus:outline-none"
+        required
+      />
+      <button
+        type="submit"
+        id="char-btn"
+        class="rounded-2xl bg-[#ff4d6d] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#ff3357] disabled:opacity-50"
+      >
+        Найти
+      </button>
+      <button
+        type="button"
+        id="quote-btn"
+        class="rounded-2xl border border-[#ff4d6d] px-5 py-3 text-sm font-semibold text-[#ff4d6d] transition hover:bg-[#ff4d6d] hover:text-white disabled:opacity-50"
+      >
+        Цитата
+      </button>
+    </form>
+  
+    <div id="quote-result" class="mb-4" aria-live="polite"></div>
+  
+    <div id="char-result"></div>
+  </section>
+  
+
+  
+  <article
+    aria-labelledby="anime-title"
+    class="flex w-full gap-4 overflow-hidden rounded-3xl border border-white/[0.06] bg-[#151821] p-4 text-[#f2f4f8] shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)] sm:gap-6 sm:p-5 mb-8"
+  >
+    
+    <div class="relative aspect-[2/3] w-32 shrink-0 overflow-hidden rounded-2xl bg-gradient-to-br from-[#2a1f4d] via-[#3a1d3f] to-[#ff4d6d]/40 sm:w-44">
+      <img
+        src="./img/poster.png"
+        alt="Постер аниме «Неоновый Шарф»"
+        onerror="this.style.display='none'"
+        class="absolute inset-0 h-full w-full object-cover text-transparent"
+      />
+      <div
+        aria-label="Средняя оценка 8.9 из 10"
+        class="absolute left-2 top-2 flex items-center gap-1 rounded-full bg-[#0b0d12]/80 px-2.5 py-1 text-sm font-bold backdrop-blur-md"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="h-3.5 w-3.5 fill-[#ffc94d]">
+          <path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" />
+        </svg>
+        8.9
+      </div>
+    </div>
+
+    
+    <div class="flex min-w-0 flex-1 flex-col">
+      <span class="self-start rounded-full bg-[#ff4d6d]/15 px-3 py-1 text-xs font-semibold text-[#ff8fa3]">
+        Онгоинг
+      </span>
+
+      <h1 id="anime-title" class="mt-3 text-2xl font-bold leading-tight sm:text-3xl">Неоновый Шарф</h1>
+      <p class="mt-2 text-sm text-[#8b93a7] sm:text-base">2026 · ТВ-сериал · 12 эп.</p>
+      <p class="mt-1 text-sm text-[#8b93a7] sm:text-base">Фэнтези, Драма</p>
+
+   
+      <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1">
+        <div role="img" aria-label="Оценка 4.5 из 5" class="flex gap-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="h-5 w-5 fill-[#ffc94d]"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="h-5 w-5 fill-[#ffc94d]"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="h-5 w-5 fill-[#ffc94d]"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="h-5 w-5 fill-[#ffc94d]"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+       
+          <span class="relative h-5 w-5">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="absolute inset-0 h-full w-full fill-[#2a2f3d]"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+            <span class="absolute inset-y-0 left-0 w-1/2 overflow-hidden">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="h-5 w-5 fill-[#ffc94d]"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+            </span>
+          </span>
+        </div>
+        <small class="text-sm text-[#8b93a7]">12 480 голосов</small>
+      </div>
+
+
+      <dl class="mt-auto grid grid-cols-3 gap-2 pt-4 sm:gap-3">
+        <div class="flex flex-col-reverse gap-0.5 rounded-2xl bg-white/[0.05] px-2 py-3 text-center">
+          <dt class="text-xs text-[#8b93a7]">Shikimori</dt>
+          <dd class="text-xl font-bold">8.9</dd>
+        </div>
+        <div class="flex flex-col-reverse gap-0.5 rounded-2xl bg-white/[0.05] px-2 py-3 text-center">
+          <dt class="text-xs text-[#8b93a7]">MAL</dt>
+          <dd class="text-xl font-bold">8.7</dd>
+        </div>
+        <div class="flex flex-col-reverse gap-0.5 rounded-2xl bg-white/[0.05] px-2 py-3 text-center">
+          <dt class="text-xs text-[#8b93a7]">Зрители</dt>
+          <dd class="text-xl font-bold">92%</dd>
+        </div>
+      </dl>
+    </div>
+  </article>
+
+
+  <article class="flex gap-3 rounded-2xl border border-white/10 bg-[#151821] p-3 text-[#f2f4f8] mb-8 sm:gap-4 sm:p-4">
+
+
+    <div class="flex h-40 w-24 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#1f3d3a] to-[#2a1f4d] text-5xl sm:w-28">
+      🎮
+    </div>
+  
+  
+    <div class="flex min-w-0 flex-1 flex-col">
+      <span class="self-start rounded-full bg-[#86c5b9]/15 px-3 py-1 text-xs font-semibold text-[#86c5b9]">
+        Метроидвания
+      </span>
+  
+      <h2 class="mt-2 text-xl font-bold">Hollow Knight</h2>
+      <p class="mt-1 text-sm text-[#8b93a7]">2017 · ПК, консоли</p>
+  
+      <div class="mt-auto grid grid-cols-2 gap-2 pt-3 text-center">
+        <div class="min-w-0 rounded-xl bg-white/5 px-1 py-2 sm:px-2">
+          <div class="text-lg font-bold">9.2</div>
+          <div class="text-[11px] text-[#8b93a7] sm:text-xs">Оценка</div>
+        </div>
+        <div class="min-w-0 rounded-xl bg-white/5 px-1 py-2 sm:px-2">
+          <div class="text-lg font-bold">40 ч</div>
+          <div class="text-[11px] text-[#8b93a7] sm:text-xs">Прохождение</div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <div class="lists">
+    <div class="panel">
+      <h2>Мой список <button id="clearSaved">Очистить</button></h2>
+      <ul id="saved"></ul>
+    </div>
+    <div class="panel">
+      <h2>Недавно выпало <button id="clearHist">Очистить</button></h2>
+      <ul id="hist"></ul>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+
+
+</body>
+</html>
